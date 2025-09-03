@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CV Upload Website
 
-## Getting Started
+Website untuk upload lamaran CV menggunakan Next.js, Tailwind CSS, dan Supabase.
 
-First, run the development server:
+## Setup
 
+### 1. Install Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd cv-upload-app
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Setup Supabase
+1. Buat project baru di [Supabase](https://supabase.com)
+2. Jalankan script SQL di `supabase-setup.sql` pada SQL Editor Supabase
+3. Salin URL dan API Key dari Settings > API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Environment Variables
+Edit file `.env.local` dan isi dengan data Supabase Anda:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url_here
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key_here
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=your_admin_password_here
+```
 
-## Learn More
+### 4. Buat User Admin
+Di Supabase Dashboard > Authentication > Users, buat user baru dengan email dan password yang sesuai dengan `.env.local`
 
-To learn more about Next.js, take a look at the following resources:
+### 5. Jalankan Aplikasi
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Fitur
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Halaman Utama (/)
+- Upload file PDF dengan drag & drop
+- Validasi format dan ukuran file (max 5MB)
+- Toast notification untuk feedback
 
-## Deploy on Vercel
+### Admin Panel (/admin)
+- Login menggunakan email/password
+- Dashboard untuk melihat file yang diupload per bulan
+- Download semua file dalam format ZIP
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Struktur Database
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Table: cv_files
+- `id` (UUID) - Primary key
+- `nama_file` (STRING) - Nama file original
+- `tanggal_upload` (TIMESTAMP) - Waktu upload
+
+### Storage: cv-files bucket
+- Menyimpan file PDF yang diupload
